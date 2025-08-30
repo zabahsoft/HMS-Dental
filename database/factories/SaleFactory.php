@@ -1,0 +1,33 @@
+<?php
+
+namespace Database\Factories;
+
+use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
+use App\Models\Patient;
+use App\Models\Sale;
+use App\Models\User;
+
+class SaleFactory extends Factory
+{
+    /**
+     * The name of the factory's corresponding model.
+     *
+     * @var string
+     */
+    protected $model = Sale::class;
+
+    /**
+     * Define the model's default state.
+     */
+    public function definition(): array
+    {
+        return [
+            'total_amount' => fake()->randomFloat(0, 0, 9999999999.),
+            'payment_status' => fake()->randomElement(["paid","unpaid"]),
+            'description' => fake()->text(),
+            'patient_id' => Patient::factory(),
+            'user_id' => User::factory(),
+        ];
+    }
+}

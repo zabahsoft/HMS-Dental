@@ -1,0 +1,10 @@
+[
+  {
+    "type": "sqlite",
+    "path": "d:\\Projects\\HMS\\repo\\database\\database.sqlite"
+  },
+  {
+    "type": "sqlite",
+    "path": "d:\\Projects\\Hms2\\repo\\database\\database.sqlite"
+  }
+]

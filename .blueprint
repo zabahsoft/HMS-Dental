@@ -1,0 +1,23 @@
+created:
+    - database/factories/PrescriptionFactory.php
+    - database/factories/PrescriptionItemFactory.php
+    - database/migrations/2025_08_02_053150_create_prescriptions_table.php
+    - database/migrations/2025_08_02_053151_create_prescription_items_table.php
+    - app/Models/Prescription.php
+    - app/Models/PrescriptionItem.php
+models:
+    Patient: { first_name: string, last_name: string, age: 'integer nullable', nid: 'string nullable', father_name: 'string nullable', material_status: 'enum:married,single,divorced,widowed', husband_name: 'string nullable', phone_number: string, secondary_phone_number: 'string nullable', address: string, secondary_address: 'string nullable', profile: 'string nullable', voice: 'string nullable', sex: 'enum:male,female', interducer: 'string nullable', email: 'string nullable', relationships: { hasMany: Document, hasOne: MedicalInfo } }
+    MedicalInfo: { height: 'float nullable', weight: 'float nullable', blood_type: 'enum:A+,A-,B+,B-,AB+,AB-,O+,O-', allergies: 'text nullable', chronic_diseases: 'text nullable', medications: 'text nullable', surgeries: 'text nullable', family_history: 'text nullable', relationships: { belongsTo: 'Patient, User' } }
+    Department: { name: string, description: 'text nullable', relationships: { hasMany: 'Inventory , DepartmentService , Expense' } }
+    DepartmentService: { name: string, price: float, description: 'text nullable', relationships: { belongsTo: Department } }
+    Expense: { title: string, amount: float, description: 'text nullable', expense_type: 'enum:office_cost,medical,annually,wages', expense_status: 'enum:paid,unpaid', relationships: { belongsTo: Department } }
+    Inventory: { name: string, quantity: integer, department: 'enum:medical,office', description: 'text nullable', relationships: { belongsTo: Department } }
+    Document: { type: string, status: 'enum:open,closed', description: 'text nullable', stomatology_plan_a: 'text nullable', stomatology_plan_b: 'text nullable', stomatology_plan_c: 'text nullable', stomatology_plan_d: 'text nullable', relationships: { belongsTo: 'Patient, User', belongsToMany: DepartmentService, hasMany: 'Payment, Appointment' } }
+    Appointment: { time: timestamp, status: 'enum:scheduled,completed,canceled', description: 'text nullable', relationships: { belongsTo: Document } }
+    Payment: { amount: float, date: date, time: time, description: 'text nullable', payment_type: 'enum:cash,check,bank_transfer', payment_status: 'enum:paid,unpaid', relationships: { belongsTo: Document } }
+    Drug: { name: string, cost_price: float, manufacturer: 'string nullable', expiration_date: 'date nullable', description: 'text nullable', dosage: 'string nullable', side_effects: 'text nullable', media: 'string nullable', relationships: { hasMany: 'DrugStockTransaction , SaleItem' } }
+    DrugStockTransaction: { quantity: integer, type: 'enum:in,out', description: 'text nullable', relationships: { belongsTo: Drug } }
+    Sale: { total_amount: 'float nullable', payment_status: 'enum:paid,unpaid', description: 'text nullable', relationships: { belongsTo: 'Patient, User', hasMany: SaleItem } }
+    SaleItem: { quantity: integer, price: float, discount: 'float nullable', relationships: { belongsTo: 'Sale, Drug' } }
+    Prescription: { note: 'text nullable', relationships: { belongsTo: 'Document, User', hasMany: PrescriptionItem } }
+    PrescriptionItem: { medication_name: string, dosage: 'string nullable', quantity: 'integer nullable', frequency: 'string nullable', duration: 'string nullable', instructions: 'text nullable', relationships: { belongsTo: Prescription } }

@@ -1,0 +1,16 @@
+models:
+  Prescription:
+    note: text nullable
+    relationships:
+      belongsTo: Document, User
+      hasMany: PrescriptionItem
+
+  PrescriptionItem:
+    medication_name: string
+    dosage: string nullable
+    quantity: integer nullable
+    frequency: string nullable
+    duration: string nullable
+    instructions: text nullable
+    relationships:
+      belongsTo: Prescription
